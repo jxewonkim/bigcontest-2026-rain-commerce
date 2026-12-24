@@ -1,0 +1,19 @@
+# 대회 제공 자료와 원자료에서 만든 파일은 저장소에 올리지 않는다
+/data/
+/ref/
+신한카드_*
+flow_*.csv
+*.npz
+*.xlsx
+analysis/*/outputs/*
+analysis/*/draws/*
+!analysis/02_rain_followup/outputs/.gitkeep
+!analysis/02_rain_followup/draws/.gitkeep
+analysis/00_input_checks/*.csv
+analysis/00_input_checks/verification_summary.json
+analysis/00_input_checks/weather_public_html/
+analysis/*/sources/*
+!analysis/02_rain_followup/sources/closure_calendar.csv
+!analysis/03_vulnerability/sources/README.md
+__pycache__/
+.DS_Store

@@ -1,0 +1,112 @@
+{
+  "frozen_at": "2026-10-19T18:47:14.875915+09:00",
+  "analysis_dates": [
+    "2025-07-01",
+    "2025-12-31"
+  ],
+  "regions": {
+    "서울 강남구": 108,
+    "강원 춘천시": 101
+  },
+  "industry_groups": {
+    "외식": [
+      "한식",
+      "중식",
+      "일식",
+      "양식",
+      "패스트푸드"
+    ],
+    "커피·제과": [
+      "커피전문점",
+      "제과점"
+    ],
+    "편의점": [
+      "편의점"
+    ],
+    "할인점·슈퍼마켓·양판점": [
+      "할인점/슈퍼마켓/양판점"
+    ],
+    "약국": [
+      "약국"
+    ],
+    "주유소": [
+      "주유소"
+    ]
+  },
+  "rain_threshold_mm": 10,
+  "public_dash_policy": "assume_zero_as_authorized; not confirmed missing-data semantics",
+  "lag_groups": [
+    [
+      0
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  ],
+  "lag_group_aggregation": "sum; coefficient shared by each rainy day within group",
+  "time_spline_df": 6,
+  "temperature_spline_df": 3,
+  "temperature_lags": [
+    1,
+    2,
+    3
+  ],
+  "family": "quasi-Poisson log; Pearson dispersion reported; calendar-day HAC score covariance",
+  "hac_lags": 7,
+  "ci_level": 0.95,
+  "simulation_draws": 4000,
+  "seed": 20261019,
+  "equivalence_margin_pct": 5,
+  "denominators": {
+    "d0": "baseline day0 mean",
+    "a": "baseline days1..7 sum",
+    "c": "baseline days0..7 sum"
+  },
+  "forecast_start": "2025-08-26",
+  "forecast_refit_days": 7,
+  "forecast_current_rain": "observed rain as perfect-input conditional experiment; not actual forecast validation",
+  "forecast_strict_latest_weather_lag": 2,
+  "forecast_temperature_lags": [
+    2,
+    3,
+    4
+  ],
+  "forecast_baseline_weeks": 4,
+  "forecast_training_min_baseline_weeks": 1,
+  "decline_threshold": 0.1,
+  "sensitivity": [
+    "include_corporate",
+    "exclude_chuseok",
+    "current_temperature",
+    "unconstrained_lags"
+  ],
+  "holiday_dates": [
+    "2025-08-15",
+    "2025-10-03",
+    "2025-10-05",
+    "2025-10-06",
+    "2025-10-07",
+    "2025-10-08",
+    "2025-10-09",
+    "2025-12-25"
+  ],
+  "chuseok_block": [
+    "2025-10-03",
+    "2025-10-09"
+  ],
+  "holiday_source": "https://www.kasi.re.kr/kor/publication/post/newsMaterial/30071",
+  "telecom_prefixes": {
+    "11230": "서울 강남구",
+    "32010": "강원 춘천시"
+  },
+  "telecom_scope": "time files only; drop other prefixes after exact deduplication; descriptive, no boundary validation",
+  "results_status_at_freeze": "no effect model fitted"
+}

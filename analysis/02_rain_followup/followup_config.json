@@ -1,0 +1,31 @@
+{
+  "requested_work_date": "2026-10-20",
+  "created_at": "2026-10-19T19:20:22.168909+09:00",
+  "original_config_sha256": "2d260f6d7b6a96e65f103b519cbb7dab3a48742652cdc4764be43884b9103f9f",
+  "original_script_sha256": "646c5d41c263385551460c3f8721db09efe39d7483c4adf4071b460493605133",
+  "outcome": "count",
+  "draws": 4000,
+  "ratio_definition": "100 * sum(delta_days1_to7) / abs(delta_day0); signed numerator; all draws retained",
+  "probability_label": "HAC-normal simulation fraction, not posterior probability",
+  "ratio_rules": [
+    "upper95<100: 7일 내 완전 보충은 아님",
+    "lower95>0: 일부 반등",
+    "neither: 판단 불가"
+  ],
+  "one_coefficient_model": "baseline_four_week_same_weekday * exp(beta * observed_R_t), no intercept",
+  "beta_estimation": "quasi-Poisson log offset; beta=log(sum wet-day Y / sum wet-day baseline)",
+  "forecast_start": "2025-08-26",
+  "forecast_end": "2025-12-31",
+  "refit_days": 7,
+  "training_baseline_min_weeks": 4,
+  "evaluation_baseline_weeks": 4,
+  "decline_threshold": 0.1,
+  "regional_classification_aggregation": "sum confusion counts over six industries; no day-total relabeling",
+  "closure_fit_scope": "two supermarket groups, original mean specification plus closure-day indicator; source calendar must be documented before fit",
+  "training_baseline_correction": {
+    "at": "2026-10-19T19:29:19.219920+09:00",
+    "before": 1,
+    "after": 4,
+    "reason": "Use all four observed same-weekday lags during beta fitting as well as evaluation, matching the requested formula exactly. Existing three models remain unchanged. Earlier available-history run retained as sensitivity; not selected by performance."
+  }
+}

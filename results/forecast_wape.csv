@@ -1,0 +1,25 @@
+region,subset,model,n,WAPE_pct
+강원 춘천시,all,onecoef_perfect_rain,768,6.98
+강원 춘천시,all,perfect_rain_conditional,768,7.0
+강원 춘천시,all,strict_past,768,7.68
+강원 춘천시,all,weekday4_baseline,768,7.22
+강원 춘천시,rain,onecoef_perfect_rain,96,8.36
+강원 춘천시,rain,perfect_rain_conditional,96,9.84
+강원 춘천시,rain,strict_past,96,11.63
+강원 춘천시,rain,weekday4_baseline,96,10.4
+서울 강남구,all,onecoef_perfect_rain,768,6.58
+서울 강남구,all,perfect_rain_conditional,768,6.46
+서울 강남구,all,strict_past,768,6.72
+서울 강남구,all,weekday4_baseline,768,6.58
+서울 강남구,rain,onecoef_perfect_rain,132,9.31
+서울 강남구,rain,perfect_rain_conditional,132,8.94
+서울 강남구,rain,strict_past,132,9.93
+서울 강남구,rain,weekday4_baseline,132,9.31
+전체,all,onecoef_perfect_rain,1536,6.63
+전체,all,perfect_rain_conditional,1536,6.53
+전체,all,strict_past,1536,6.85
+전체,all,weekday4_baseline,1536,6.67
+전체,rain,onecoef_perfect_rain,228,9.22
+전체,rain,perfect_rain_conditional,228,9.03
+전체,rain,strict_past,228,10.1
+전체,rain,weekday4_baseline,228,9.42
