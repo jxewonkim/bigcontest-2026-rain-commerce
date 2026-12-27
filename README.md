@@ -1,69 +1,73 @@
-# 강수와 지역 상권 결제 분석 (2026 빅콘테스트)
+# Rainfall and local card payments (2026 Big Contest)
 
-일강수량 10mm 이상인 날(강수일)에 업종별 카드 결제 건수가 얼마나 달라졌는지를 서울 강남구와 강원 춘천시에서 추정한 분석입니다.
+This analysis estimates how much the number of card payments changed, by industry, on days with at least 10 mm of rain (rain days) in Gangnam-gu, Seoul, and Chuncheon, Gangwon.
 
-- 상태: 공모전 제출작(제14회 2026 빅콘테스트 AI데이터 분석 분야, 주제 "기후 위기에 따른 취약 상권 영향 분석")
-- 팀: 역학야르(2인), 김재원 팀장
-- 제작 방식: AI 코딩 에이전트를 활용해 만들었습니다.
+- Status: contest entry (14th Big Contest, 2026, AI data analysis division; topic: "Impact of the climate crisis on vulnerable commercial areas")
+- Team: Yeokhak Yareu (2 people), led by Jaewon Kim
+- How it was made: Built with AI coding agents.
 
-## 다룬 문제
+The documents under `analysis/`, the figure labels, and the region and industry names in the result tables are in Korean.
 
-강수일에 어느 업종의 결제 건수가 얼마나 줄고, 이후 7일 안에 회복되는지를 추정했습니다. 그 결과로 비 예보가 있을 때 먼저 살펴볼 업종과 행정동의 참고용 순서를 만들었습니다. 이 순서대로 지원했을 때의 효과는 검증하지 않았습니다. 분석 기간은 2025년 7~12월입니다.
+## Question
 
-## 주요 결과
+The analysis estimates which industries see fewer card payments on rain days, by how much, and whether the decline is recovered within the next 7 days. From those results it builds a reference ranking of the industries and administrative dongs (neighborhoods) to check first when rain is forecast. The effect of giving support in this order has not been tested. The analysis period is July to December 2025.
 
-- 두 지역에 공통인 업종 27개 가운데 강수일 당일 결제 건수 감소율 추정치가 강남구보다 춘천시에서 큰 업종은 보정 전 19개, 경험적 베이즈 보정 후 24개입니다. 업종별 값을 지역별 평균 쪽으로 당기는 보정이라, 지역 평균 차이가 크면 보정 후 개수가 늘 수 있습니다. 지역 차이에 대한 통계 검정은 하지 않았습니다.
-- 지역 평균 감소율은 춘천시 10.6%(29개 업종), 강남구 5.5%(43개 업종)입니다. 공통 업종만이 아니라 지역별 분석 업종 전체의 보정 전 로그 효과를, 추정이 정밀할수록 크게 가중해 평균한 값입니다.
-- 6개 업종군의 회복을 보면 춘천시의 외식, 주유소, 커피·제과, 편의점은 7일 안에 줄어든 건수를 모두 채우지는 못한 것으로 추정됐습니다. 춘천시의 나머지 2개와 강남구 6개는 판단하기 어려웠습니다.
-- 계절별 교차검증의 평균제곱오차(로그 척도, 144건)는 업종별 개별 추정 0.0338, 경험적 베이즈 보정 0.0153입니다. 지역 공통값 하나를 쓴 예측(0.0150)보다 낫지는 않았습니다.
+## Main results
 
-![업종별 강수일 결제 건수 변화율](docs/rain_sensitivity_by_industry.png)
+- Of the 27 industries common to both regions, the estimated same-day percentage decline in payment count on rain days was larger in Chuncheon than in Gangnam-gu for 19 before adjustment and 24 after empirical Bayes adjustment. The adjustment pulls each industry's estimate toward its regional mean, so the count can rise after adjustment when the regional means are far apart. No statistical test of the regional difference was done.
+- The regional mean decline was 10.6% in Chuncheon (29 industries) and 5.5% in Gangnam-gu (43 industries). These are averages of the unadjusted log effects, with more precise estimates weighted more heavily, over all industries analyzed in each region and not only the common ones.
+- Recovery was estimated for 6 industry groups. In Chuncheon, restaurants, gas stations, coffee shops and bakeries, and convenience stores were estimated not to have fully made up the lost payments within 7 days. Results for the other 2 groups in Chuncheon and all 6 in Gangnam-gu were inconclusive.
+- In cross-validation by season, the mean squared error (log scale, n = 144) was 0.0338 for separate industry estimates and 0.0153 for the empirical Bayes estimates. The latter was not better than a forecast using one common value per region (0.0150).
 
-## 분석 방법
+![Percent change in payment count on rain days, by industry (labels in Korean)](docs/rain_sensitivity_by_industry.png)
 
-1. 준포아송 시차 회귀: 종속변수는 업종별 하루 결제 건수이고, 강수 변수는 일강수량 10mm 이상 여부(0/1)입니다. 당일, 1~2일 뒤, 3~7일 뒤의 효과를 요일, 공휴일, 추석, 기온, 시간 추세와 함께 추정합니다. 표준오차는 이분산성과 7일까지의 자기상관을 함께 반영하는 HAC 방식입니다.
-2. 경험적 베이즈 보정: 강수일이 춘천시 26일, 강남구 33일뿐이라 업종별 추정치를 지역 평균 쪽으로 당깁니다. 같은 날짜를 쓰는 업종끼리 생기는 추정 오차의 상관도 반영합니다.
-3. 계절별 교차검증: 7~9월 자료로 추정한 업종별 당일 강수 효과를 10~12월의 관측 효과와 비교하고, 반대 방향으로도 비교합니다. 관측 효과는 결제 건수를 직전 4주 같은 요일 평균으로 나눈 로그 비율이 강수일과 비가 적은 기준일 사이에 얼마나 다른지로 계산합니다.
-4. 우선순위: 보정한 건수 감소율의 사후확률로 업종 등급을 매기고, 같은 등급 안에서는 결제 금액 감소율이 큰 순으로 놓습니다. 행정동 점수는 상가정보의 점포 수에 업종별 감소율을 곱해 더합니다. 기후평년값은 연간 손실 환산에, 폭염일은 보조 분석에, 유동인구는 시간대 맥락 설명에만 쓰며 순위에는 넣지 않습니다.
-5. 호우특보: 7~9월 특보일을 일반 강수일과 비교합니다. 하루를 6시간씩 나눈 자료로 특보가 발효된 시간대를 같은 날 다른 시간대와도 비교합니다. 결과는 [04 결과 문서](analysis/04_heavy_rain/results.md)에 있습니다.
+## Methods
 
-분석 규칙은 설정 파일(`*_config.json`)에 먼저 적었습니다. 업종 등급과 우선순위 규칙은 `analysis/03_vulnerability/vuln_config.json`에 있고, 결과를 본 뒤 바꾼 항목은 같은 파일의 `amendments`에 이유를 남겼습니다.
+1. Quasi-Poisson distributed lag regression: the outcome is the daily payment count for each industry, and the rain variable is whether daily rainfall was at least 10 mm (0/1). The model estimates effects on the same day, 1 to 2 days later and 3 to 7 days later, together with day of week, public holidays, Chuseok, temperature and a time trend. Standard errors are HAC, which accounts for both heteroscedasticity and autocorrelation up to 7 days.
+2. Empirical Bayes adjustment: there were only 26 rain days in Chuncheon and 33 in Gangnam-gu, so industry estimates are pulled toward the regional mean. The adjustment also accounts for the correlation in estimation error between industries that share the same dates.
+3. Cross-validation by season: same-day rain effects by industry, estimated from July to September data, are compared with the effects observed in October to December, and the same is done in the opposite direction. For the observed effect, the payment count is divided by the mean for the same day of the week over the previous 4 weeks. The effect is the difference in the log of this ratio between rain days and reference days with little rain.
+4. Priority order: industries are graded by the posterior probability of the adjusted decline in payment count, then sorted within each grade by the decline in payment amount, largest first. The score for each administrative dong is the sum, over industries, of the number of stores (from the store registry data) multiplied by that industry's decline rate. Climate normals are used only to convert losses to annual values, heat wave days only in a supplementary analysis, and foot traffic only to describe time-of-day context. None of them enter the ranking.
+5. Heavy rain alerts (advisory or warning): alert days in July to September are compared with ordinary rain days. Using data that split each day into 6-hour blocks, the blocks when an alert was in effect are also compared with other blocks on the same day. The results are in the [04 results document](analysis/04_heavy_rain/results.md) (in Korean).
 
-## 폴더 구조
+The analysis rules were written in configuration files (`*_config.json`) first. The rules for industry grades and priority order are in `analysis/03_vulnerability/vuln_config.json`. Items changed after seeing the results are recorded with reasons under `amendments` in the same file.
 
-| 경로 | 내용 |
+## Folder structure
+
+| Path | Contents |
 |---|---|
-| `analysis/00_input_checks` | 입력 자료 점검, 기상 관측표 수집 |
-| `analysis/01_rain_baseline` | 6개 업종군의 강수 효과와 하루 앞 예측 |
-| `analysis/02_rain_followup` | 7일 회복 비율, 의무휴업일 민감도 |
-| `analysis/03_vulnerability` | 전체 업종의 보정, 등급, 우선순위, 교차검증 |
-| `analysis/04_heavy_rain` | 호우특보일 분석 |
-| `results/` | 요약 결과표 7개와 표를 만들고 확인하는 스크립트 |
-| `docs/` | 결과 그림 4개 |
+| `analysis/00_input_checks` | Input data checks, collection of weather observation tables |
+| `analysis/01_rain_baseline` | Rain effects and one-day-ahead forecasts for 6 industry groups |
+| `analysis/02_rain_followup` | 7-day recovery ratio, sensitivity to mandatory closing days |
+| `analysis/03_vulnerability` | Adjustment, grading, priority order and cross-validation for all industries |
+| `analysis/04_heavy_rain` | Analysis of heavy rain alert days |
+| `results/` | 7 summary result tables and the script that builds and checks them |
+| `docs/` | 4 result figures |
 
-## 실행 방법
+## How to run
 
-Python 3.12 이상과 [uv](https://docs.astral.sh/uv/)가 필요합니다. API 키는 쓰지 않습니다. 원자료 없이는 요약표 확인만 할 수 있습니다.
+You need Python 3.12 or later and [uv](https://docs.astral.sh/uv/). No API keys are used. Without the raw data, you can only check the summary tables.
 
 ```sh
 uv run results/public_tables.py check
 ```
 
-전체 분석에는 대회 참가자에게 제공된 신한카드 결제 자료와 SK텔레콤 유동인구 자료가 필요합니다. 이 저장소에는 두 자료와 중간 산출물이 없습니다. 자료가 있으면 `data/`에 두고 아래 공개 자료를 준비한 뒤 `00`부터 `04`까지 차례로, 각 폴더의 README 안내에 따라 실행합니다. 그림에는 NanumGothic 글꼴을 씁니다.
+The full analysis needs the Shinhan Card payment data and the SK Telecom foot traffic data that were provided to contest participants. This repository contains neither dataset, nor any intermediate outputs. If you have the data, put them in `data/`, prepare the public data below, and run folders `00` to `04` in order, following the README in each folder (in Korean). The figures use the NanumGothic font.
 
-| 공개 자료 | 받는 곳 | 둘 위치 |
+All pages and guides linked in this table are in Korean.
+
+| Public data | Source | Where to put it |
 |---|---|---|
-| 일별 기상관측(서울 108, 춘천 101), 7~12월 | [기상청 날씨누리](https://www.weather.go.kr/w/weather/land/past-obs/obs-by-day.do) | `verify_inputs.py`가 자동으로 받음 |
-| 같은 자료, 6월(7월 초의 이전 날씨 계산용) | [서울](https://www.weather.go.kr/w/weather/land/past-obs/obs-by-day.do?stn=108&yy=2025&mm=6&obs=1), [춘천](https://www.weather.go.kr/w/weather/land/past-obs/obs-by-day.do?stn=101&yy=2025&mm=6&obs=1) 페이지를 HTML로 저장 | `analysis/01_rain_baseline/sources/kma_108_202506.html`, `kma_101_202506.html` |
-| 2025년 폭염일 목록 | [기상자료개방포털](https://data.kma.go.kr/climate/heatWave/selectHeatWaveChart.do) | `ref/폭염정의및자료_2025.xlsx`(시트 `서울_2025폭염일수`, `춘천_2025폭염일수`, 열 `날짜`는 MMDD) |
-| 상가(상권)정보, 기후평년값 | [공공데이터포털](https://www.data.go.kr/data/15083033/fileData.do), [기상자료개방포털](https://data.kma.go.kr/normals/table.do) | [03 안내](analysis/03_vulnerability/sources/README.md) |
-| 호우특보 | [기상자료개방포털](https://data.kma.go.kr/data/weatherReport/wsrList.do?pgmNo=647) | [04 안내](analysis/04_heavy_rain/README.md) |
+| Daily weather observations (station 108 Seoul, station 101 Chuncheon), July to December | [KMA Weather Nuri](https://www.weather.go.kr/w/weather/land/past-obs/obs-by-day.do) | Downloaded automatically by `verify_inputs.py` |
+| Same data for June (used for the preceding weather in early July) | Save the [Seoul](https://www.weather.go.kr/w/weather/land/past-obs/obs-by-day.do?stn=108&yy=2025&mm=6&obs=1) and [Chuncheon](https://www.weather.go.kr/w/weather/land/past-obs/obs-by-day.do?stn=101&yy=2025&mm=6&obs=1) pages as HTML | `analysis/01_rain_baseline/sources/kma_108_202506.html`, `kma_101_202506.html` |
+| List of heat wave days in 2025 | [KMA Open Data Portal](https://data.kma.go.kr/climate/heatWave/selectHeatWaveChart.do) | `ref/폭염정의및자료_2025.xlsx` (sheets `서울_2025폭염일수` for Seoul and `춘천_2025폭염일수` for Chuncheon; the date column `날짜` is in MMDD format) |
+| Store registry (commercial area) data, climate normals | [Korea Public Data Portal](https://www.data.go.kr/data/15083033/fileData.do), [KMA Open Data Portal](https://data.kma.go.kr/normals/table.do) | [03 guide](analysis/03_vulnerability/sources/README.md) |
+| Heavy rain alerts | [KMA Open Data Portal](https://data.kma.go.kr/data/weatherReport/wsrList.do?pgmNo=647) | [04 guide](analysis/04_heavy_rain/README.md) |
 
-## 한계
+## Limitations
 
-- 관측 자료의 연관성 분석이며 비가 결제 감소의 원인이라고 단정할 수 없습니다.
-- 신한카드 한 곳의 개인 오프라인 결제만 다룹니다. 온라인이나 배달로 옮겨간 소비는 보이지 않습니다.
-- 두 지역의 6개월 자료이고, 강수량은 지역별 관측소 한 곳의 값입니다. 서울 관측소는 강남구 안에 있지 않습니다.
-- 7~9월과 10~12월의 효과 크기가 달라 실제로 쓰려면 기간별로 다시 추정해야 합니다. 행정동 순서는 점포 수로 배분한 값이며 행정동별 감소를 관측한 것이 아닙니다.
-- 건수가 적은 구간은 제공 자료에서 빠져 있을 수 있고, 빠진 구간은 0으로 채우지 않고 합산했습니다. 이런 구간의 비중이 클 수 있는 업종은 감소가 과대추정될 수 있어 `results/rain_effect_by_industry.csv`의 `data_tier`에 B로 표시했습니다.
-- 결제 금액과 손실액도 계산했지만, 건수·금액·손실액의 절댓값은 제공 자료 보호를 위해 싣지 않았습니다.
+- This is an analysis of associations in observational data. It cannot establish that rain caused the drop in payments.
+- It covers only offline payments by individuals with one card company, Shinhan Card. Spending that moved online or to delivery is not visible.
+- The data cover 6 months in two regions, and rainfall for each region comes from a single weather station. The Seoul station is not in Gangnam-gu.
+- Effect sizes in July to September differed from those in October to December, so practical use would require re-estimating them for each period. The ranking of administrative dongs allocates declines by store count. Declines were not observed for each dong.
+- Cells with small counts may be missing from the data provided, and missing cells were left out of the sums, not filled with zeros. Declines may be overestimated for industries where such cells could make up a large share. These are marked B in the `data_tier` column of `results/rain_effect_by_industry.csv`.
+- Payment amounts and losses were also calculated, but the absolute values of counts, amounts and losses are not included here, to protect the data provided.
